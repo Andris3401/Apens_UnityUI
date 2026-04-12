@@ -5,17 +5,33 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 {
     private RectTransform rectTransform;
     private Canvas canvas;
-    private Vector2 originalPosition;
+    private CanvasGroup canvasGroup;
 
-    void Start()
+    private Vector2 originalPosition;
+    private Transform originalParent;
+
+    public bool droppedOnSlot = false;
+
+    private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
+        canvasGroup = GetComponent<CanvasGroup>();
+
+        if (canvasGroup == null)
+        {
+            canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
         originalPosition = rectTransform.anchoredPosition;
+        originalParent = transform.parent;
+        droppedOnSlot = false;
+
+        transform.SetParent(canvas.transform, true);
+        canvasGroup.blocksRaycasts = false;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -25,7 +41,12 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        // Ja neuzmet uz tēla — atgriež atpakaļ
-        rectTransform.anchoredPosition = originalPosition;
+        canvasGroup.blocksRaycasts = true;
+
+        if (!droppedOnSlot)
+        {
+            transform.SetParent(originalParent, true);
+            rectTransform.anchoredPosition = originalPosition;
+        }
     }
 }
