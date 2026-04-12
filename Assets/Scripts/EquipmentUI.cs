@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EquipmentUI : MonoBehaviour
 {
@@ -8,37 +9,78 @@ public class EquipmentUI : MonoBehaviour
     public GameObject weaponPanel;
     public GameObject protectionPanel;
 
+    public Toggle headToggle;
+    public Toggle torsoToggle;
+    public Toggle legsToggle;
+    public Toggle weaponToggle;
+    public Toggle protectionToggle;
+
     public void ShowHead()
     {
-        HideAll();
-        headPanel.SetActive(true);
+        if (headToggle.isOn)
+        {
+            HideAll();
+            headPanel.SetActive(true);
+        }
+        else
+        {
+            HideAll();
+        }
     }
 
     public void ShowTorso()
     {
-        HideAll();
-        torsoPanel.SetActive(true);
+        if (torsoToggle.isOn)
+        {
+            HideAll();
+            torsoPanel.SetActive(true);
+        }
+        else
+        {
+            HideAll();
+        }
     }
 
     public void ShowLegs()
     {
-        HideAll();
-        legsPanel.SetActive(true);
+        if (legsToggle.isOn)
+        {
+            HideAll();
+            legsPanel.SetActive(true);
+        }
+        else
+        {
+            HideAll();
+        }
     }
 
     public void ShowWeapon()
     {
-        HideAll();
-        weaponPanel.SetActive(true);
+        if (weaponToggle.isOn)
+        {
+            HideAll();
+            weaponPanel.SetActive(true);
+        }
+        else
+        {
+            HideAll();
+        }
     }
 
     public void ShowProtection()
     {
-        HideAll();
-        protectionPanel.SetActive(true);
+        if (protectionToggle.isOn)
+        {
+            HideAll();
+            protectionPanel.SetActive(true);
+        }
+        else
+        {
+            HideAll();
+        }
     }
 
-    void HideAll()
+    private void HideAll()
     {
         headPanel.SetActive(false);
         torsoPanel.SetActive(false);
